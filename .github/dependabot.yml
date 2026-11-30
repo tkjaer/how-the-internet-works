@@ -1,5 +1,7 @@
 # Weekly version updates, grouped into one PR per ecosystem, on Monday morning (not overnight while lanes run).
 # Security updates come separately, as soon as an advisory lands.
+# Cooldown delays version updates so freshly published (potentially compromised) releases
+# aren't pulled in immediately; it does not affect security updates.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -10,6 +12,9 @@ updates:
       time: '08:00'
       timezone: Europe/Copenhagen
     open-pull-requests-limit: 3
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
     groups:
       dev-dependencies:
         dependency-type: development
@@ -22,6 +27,9 @@ updates:
       day: monday
       time: '08:00'
       timezone: Europe/Copenhagen
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
     groups:
       actions:
         patterns: ['*']
